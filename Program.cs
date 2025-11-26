@@ -7,45 +7,67 @@ static string Question(string question) {
 
 Console.Clear();
 
-TemperatureType? tempTypeFrom = Question("Hva skal du konvertere fra? (Celsius, Fahrenheit eller Kelvin)").ToLower() switch {
+fromquestion:
+
+ITemperatureType? tempTypeFrom = Question("Hva skal du konvertere fra? (Celsius, Fahrenheit eller Kelvin)").ToLower() switch
+{
     "celsius" => TemperatureType.Celsius,
     "kelvin" => TemperatureType.Kelvin,
     "fahrenheit" => TemperatureType.Fahrenheit,
     "rankie" => TemperatureType.Rankie,
+    "reaumur" => TemperatureType.Reaumur,
+    "rømar" => TemperatureType.Romar,
+    "newton" => TemperatureType.Newton,
     "c" => TemperatureType.Celsius,
     "k" => TemperatureType.Kelvin,
     "f" => TemperatureType.Fahrenheit,
     "r" => TemperatureType.Rankie,
+    "re" => TemperatureType.Reaumur,
+    "d" => TemperatureType.Dle,
+    "ø" => TemperatureType.Romar,
+    "n" => TemperatureType.Newton,
     _ => null
 };
 
 if (tempTypeFrom == null) {
     Console.WriteLine("Invalid Input");
-    return;
+    goto fromquestion;
 }
 
-TemperatureType? tempTypeTo = Question("Skal du konvertere til Celsius, Fahrenheit eller Kelvin?").ToLower() switch {
+
+toquestion:
+
+ITemperatureType? tempTypeTo = Question("Skal du konvertere til Celsius, Fahrenheit eller Kelvin?").ToLower() switch
+{
     "celsius" => TemperatureType.Celsius,
     "kelvin" => TemperatureType.Kelvin,
     "fahrenheit" => TemperatureType.Fahrenheit,
     "rankie" => TemperatureType.Rankie,
+    "reaumur" => TemperatureType.Reaumur,
+    "rømar" => TemperatureType.Romar,
+    "newton" => TemperatureType.Newton,
     "c" => TemperatureType.Celsius,
     "k" => TemperatureType.Kelvin,
     "f" => TemperatureType.Fahrenheit,
     "r" => TemperatureType.Rankie,
+    "re" => TemperatureType.Reaumur,
+    "d" => TemperatureType.Dle,
+    "ø" => TemperatureType.Romar,
+    "n" => TemperatureType.Newton,
     _ => null
 };
 
 if (tempTypeTo == null) {
     Console.WriteLine("Invalid Input");
-    return;
+    goto toquestion;
 }
 
+ValueTask:
 string rawNumber = Question("Verdi:");
 
 if (!double.TryParse(rawNumber, out double number)) {
     Console.WriteLine("Invalid Input");
-    return;
+    goto ValueTask;
 }
 
 if (tempTypeFrom == tempTypeTo) {
@@ -61,8 +83,5 @@ else {
  * kelvin - fahrenheit
  * fahrenheit - kelvin
  */
-
-if (tempTypeFrom == TemperatureType.Kelvin) {
-    if (tempTypeTo == TemperatureType.Celsius) {}
-    if (tempTypeTo == TemperatureType.Fahrenheit) {}
-}
+Console.WriteLine("");
+goto fromquestion;
